@@ -125,4 +125,79 @@ Enable the following "Actions on Save" for automatic formatting:
 ![image](https://github.com/coroot/coroot/assets/199054/ca32b935-1bf6-42d6-ad5a-dccfc04aa673)
 
 ### VS Code
-_TODO_...
+
+#### Required Extensions
+
+For the best development experience, we recommend installing the following extensions:
+
+* **[Go](https://marketplace.visualstudio.com/items?itemName=golang.Go)** - Official Go extension with rich language support
+* **[Prettier - Code: formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)** - Opinionated code formatter for frontend files
+* **[ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)** - Static analysis for JavaScript/TypeScript
+
+#### Recommended Settings
+
+Add the following to your `.vscode/settings.json` file:
+
+```json
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[go]": {
+    "editor.defaultFormatter": "golang.Go",
+    "editor.formatOnSave": true
+  },
+  "gopls": {
+    "ui.diagnostic.annotations": {
+      "bounds": true,
+      "escape": true,
+      "inline": true,
+      "nil": true
+    }
+  }
+}
+```
+
+#### Running the Project
+
+1. **Open the project folder** in VS Code:
+   ```shell
+   code ~/workspace/github-contrib/coroot
+   ```
+
+2. **Start the frontend watcher** (Terminal → New Terminal):
+   ```shell
+   cd front
+   npm ci
+   npm run build-dev
+   ```
+
+3. **Run the backend** (open another terminal):
+   ```shell
+   go mod tidy
+   go run main.go
+   ```
+
+4. **Open** http://127.0.0.1:8080 in your browser.
+
+#### Debugging
+
+To debug in VS Code:, create a `.vscode/launch.json` file:
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch Coroot",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/main.go",
+      "env": {},
+      "args": []
+    }
+  ]
+}
+```
+
+Then press `F5` or go to **Run → Start Debugging** to launch with the debugger attached.
